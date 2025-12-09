@@ -8,7 +8,6 @@ Complete Implementation with All Requirements:
 - Explainability analysis (Grad-CAM, saliency maps)
 - Geometric and temporal extensions (tracking, registration)
 - Comparative analysis vs Module 2
-- Comprehensive final report (~12-15 pages)
 """
 import sys
 from pathlib import Path
@@ -39,7 +38,6 @@ from src.module3_tracking import ObjectTracker, ImageRegistration, TemporalAnaly
 from src.module3_yolo_detection import YOLODetector
 from src.module3_finetuning import TransferLearningTrainer, FineTuningStrategy
 from src.module3_comparison import ModuleComparison
-from src.module3_report_generator import generate_final_report
 from src.module3_visualizations import Module3Visualizer
 from src.module2_features import FeatureExtractor
 from src.module2_enhanced import DimensionalityReducer
@@ -831,62 +829,6 @@ def main():
         output_dir
     )
     
-    # Generate Final Report
-    print("\n" + "=" * 100)
-    print("PHASE 10: Final Report Generation")
-    print("=" * 100)
-    
-    dataset_info = {
-        'name': 'UA-DETRAC',
-        'num_samples': len(images),
-        'resolution': f"{images[0].shape[1]}x{images[0].shape[0]}",
-        'num_classes': 2,
-        'class_names': ['High Density', 'Low Density']
-    }
-    
-    model_architectures = {
-        'CNN': {
-            'type': 'ResNet50-based',
-            'pretrained': True,
-            'num_parameters': model_results['cnn']['num_parameters']
-        },
-        'Transformer': {
-            'type': 'Vision Transformer',
-            'pretrained': True,
-            'num_parameters': model_results['transformer']['num_parameters']
-        },
-        'Hybrid': {
-            'type': 'CNN-Transformer Hybrid',
-            'pretrained': True,
-            'num_parameters': model_results['hybrid']['num_parameters']
-        }
-    }
-    
-    training_results = {
-        'num_epochs': config['num_epochs'],
-        'batch_size': config['batch_size'],
-        'learning_rate': config['learning_rate'],
-        'weight_decay': config['weight_decay']
-    }
-    
-    evaluation_results = {
-        'models': model_results,
-        'best_model': best_model_type,
-        'best_accuracy': model_results[best_model_type]['accuracy']
-    }
-    
-    generate_final_report(
-        dataset_info=dataset_info,
-        model_architectures=model_architectures,
-        training_results=training_results,
-        evaluation_results=evaluation_results,
-        explainability_results=explainability_results,
-        segmentation_results=segmentation_results,
-        tracking_results={'num_tracked': len(tracking_results)},
-        comparison_results=comparison_results,
-        output_path=output_dir / "MODULE3_FINAL_REPORT.txt"
-    )
-    
     # Save all results
     save_results({
         'model_results': model_results,
@@ -942,8 +884,7 @@ def main():
     print(f"    - Trajectory analysis: {tracking_output_dir}/trajectory_analysis.json")
     print(f"  Phase 7 (Stereo Vision):")
     print(f"    - Stereo pair visualizations: {stereo_output_dir}/stereo_pair_*.png")
-    print(f"\nReports:")
-    print(f"  - MODULE3_FINAL_REPORT.txt (Comprehensive final report)")
+    print(f"\nResults:")
     print(f"  - module3_results.json (All metrics)")
     print(f"  - Comparison visualizations (metrics_comparison.png, etc.)")
     print("=" * 100)

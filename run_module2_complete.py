@@ -8,7 +8,6 @@ Complete Module 2 Implementation with All Requirements
 - BoVW and template matching
 - Ablation analysis
 - Integration with Module 1
-- Midterm report generation
 """
 import sys
 from pathlib import Path
@@ -28,7 +27,6 @@ from src.module2_enhanced import (
     AblationAnalyzer,
     visualize_dimensionality_reduction
 )
-from src.module2_report_generator import generate_midterm_report
 from src.module2_visualizations import Module2Visualizer
 from src.utils import save_results
 from sklearn.preprocessing import StandardScaler
@@ -401,7 +399,7 @@ def main():
         descriptor_results[desc_name] = {'accuracy': desc_acc}
     
     print("\n" + "=" * 80)
-    print("PHASE 8: Visualization and Report Generation")
+    print("PHASE 8: Visualization")
     print("=" * 80)
     
     output_dir = Config.REPORTS_DIR / "module2_complete"
@@ -527,42 +525,6 @@ def main():
             images[0]
         )
     
-    # Generate midterm report
-    print("\nGenerating midterm report...")
-    dataset_info = {
-        'name': 'UA-DETRAC',
-        'num_samples': len(images),
-        'resolution': f"{images[0].shape[1]}x{images[0].shape[0]}"
-    }
-    
-    feature_extraction_results = {
-        'total_features': feature_vectors.shape[1],
-        'samples_processed': len(feature_vectors)
-    }
-    
-    dimensionality_reduction_results = {
-        'pca': pca_results,
-        'tsne': tsne_results
-    }
-    
-    bovw_results = {
-        'vocab_size': 256,
-        'accuracy': fusion_results.get('Concatenation', {}).get('accuracy', 0)
-    }
-    
-    generate_midterm_report(
-        dataset_info,
-        feature_extraction_results,
-        keypoint_stats,
-        descriptor_results,
-        dimensionality_reduction_results,
-        fusion_results,
-        bovw_results,
-        template_results,
-        ablation_results,
-        classification_results,
-        output_dir / "MODULE2_MIDTERM_REPORT.txt"
-    )
     
     # Save results
     save_results({
@@ -589,7 +551,6 @@ def main():
     print(f"  SVM: {svm_test_acc:.4f}")
     print(f"  Random Forest: {rf_test_acc:.4f}")
     print(f"\n📄 All results saved to: {output_dir}")
-    print("  - MODULE2_MIDTERM_REPORT.txt (Complete midterm report)")
     print("  - module2_results.json (All metrics)")
     print("  - Visualizations (t-SNE, ablation, features)")
     print("=" * 80)

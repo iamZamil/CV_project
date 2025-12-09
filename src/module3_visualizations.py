@@ -70,72 +70,88 @@ class Module3Visualizer:
         
         # Training curves
         ax2 = fig.add_subplot(gs[1, 0])
+        has_data = False
         if 'training_history' in cnn_metrics:
             history = cnn_metrics['training_history']
-            epochs = range(1, len(history.get('train_accuracies', [])) + 1)
-            if len(epochs) > 0:
-                ax2.plot(epochs, history.get('train_accuracies', []), 
-                        label='CNN Train', linewidth=2, color='blue')
-                ax2.plot(epochs, history.get('val_accuracies', []), 
-                        label='CNN Val', linewidth=2, linestyle='--', color='blue', alpha=0.7)
+            train_acc = history.get('train_accuracies', [])
+            val_acc = history.get('val_accuracies', [])
+            if len(train_acc) > 0:
+                epochs = range(1, len(train_acc) + 1)
+                ax2.plot(epochs, train_acc, label='CNN Train', linewidth=2, color='blue')
+                if len(val_acc) > 0:
+                    ax2.plot(epochs, val_acc, label='CNN Val', linewidth=2, linestyle='--', color='blue', alpha=0.7)
+                has_data = True
         
         if 'training_history' in transformer_metrics:
             history = transformer_metrics['training_history']
-            epochs = range(1, len(history.get('train_accuracies', [])) + 1)
-            if len(epochs) > 0:
-                ax2.plot(epochs, history.get('train_accuracies', []),
-                        label='Transformer Train', linewidth=2, color='green')
-                ax2.plot(epochs, history.get('val_accuracies', []),
-                        label='Transformer Val', linewidth=2, linestyle='--', color='green', alpha=0.7)
+            train_acc = history.get('train_accuracies', [])
+            val_acc = history.get('val_accuracies', [])
+            if len(train_acc) > 0:
+                epochs = range(1, len(train_acc) + 1)
+                ax2.plot(epochs, train_acc, label='Transformer Train', linewidth=2, color='green')
+                if len(val_acc) > 0:
+                    ax2.plot(epochs, val_acc, label='Transformer Val', linewidth=2, linestyle='--', color='green', alpha=0.7)
+                has_data = True
         
         if 'training_history' in hybrid_metrics:
             history = hybrid_metrics['training_history']
-            epochs = range(1, len(history.get('train_accuracies', [])) + 1)
-            if len(epochs) > 0:
-                ax2.plot(epochs, history.get('train_accuracies', []),
-                        label='Hybrid Train', linewidth=2, color='orange')
-                ax2.plot(epochs, history.get('val_accuracies', []),
-                        label='Hybrid Val', linewidth=2, linestyle='--', color='orange', alpha=0.7)
+            train_acc = history.get('train_accuracies', [])
+            val_acc = history.get('val_accuracies', [])
+            if len(train_acc) > 0:
+                epochs = range(1, len(train_acc) + 1)
+                ax2.plot(epochs, train_acc, label='Hybrid Train', linewidth=2, color='orange')
+                if len(val_acc) > 0:
+                    ax2.plot(epochs, val_acc, label='Hybrid Val', linewidth=2, linestyle='--', color='orange', alpha=0.7)
+                has_data = True
         
         ax2.set_xlabel('Epoch', fontsize=11)
         ax2.set_ylabel('Accuracy', fontsize=11)
         ax2.set_title('Training Curves', fontsize=12, fontweight='bold')
-        ax2.legend()
+        if has_data:
+            ax2.legend()
         ax2.grid(True, alpha=0.3)
         
         # Loss curves
         ax3 = fig.add_subplot(gs[1, 1])
+        has_data = False
         if 'training_history' in cnn_metrics:
             history = cnn_metrics['training_history']
-            epochs = range(1, len(history.get('train_losses', [])) + 1)
-            if len(epochs) > 0:
-                ax3.plot(epochs, history.get('train_losses', []),
-                        label='CNN Train', linewidth=2, color='blue')
-                ax3.plot(epochs, history.get('val_losses', []),
-                        label='CNN Val', linewidth=2, linestyle='--', color='blue', alpha=0.7)
+            train_loss = history.get('train_losses', [])
+            val_loss = history.get('val_losses', [])
+            if len(train_loss) > 0:
+                epochs = range(1, len(train_loss) + 1)
+                ax3.plot(epochs, train_loss, label='CNN Train', linewidth=2, color='blue')
+                if len(val_loss) > 0:
+                    ax3.plot(epochs, val_loss, label='CNN Val', linewidth=2, linestyle='--', color='blue', alpha=0.7)
+                has_data = True
         
         if 'training_history' in transformer_metrics:
             history = transformer_metrics['training_history']
-            epochs = range(1, len(history.get('train_losses', [])) + 1)
-            if len(epochs) > 0:
-                ax3.plot(epochs, history.get('train_losses', []),
-                        label='Transformer Train', linewidth=2, color='green')
-                ax3.plot(epochs, history.get('val_losses', []),
-                        label='Transformer Val', linewidth=2, linestyle='--', color='green', alpha=0.7)
+            train_loss = history.get('train_losses', [])
+            val_loss = history.get('val_losses', [])
+            if len(train_loss) > 0:
+                epochs = range(1, len(train_loss) + 1)
+                ax3.plot(epochs, train_loss, label='Transformer Train', linewidth=2, color='green')
+                if len(val_loss) > 0:
+                    ax3.plot(epochs, val_loss, label='Transformer Val', linewidth=2, linestyle='--', color='green', alpha=0.7)
+                has_data = True
         
         if 'training_history' in hybrid_metrics:
             history = hybrid_metrics['training_history']
-            epochs = range(1, len(history.get('train_losses', [])) + 1)
-            if len(epochs) > 0:
-                ax3.plot(epochs, history.get('train_losses', []),
-                        label='Hybrid Train', linewidth=2, color='orange')
-                ax3.plot(epochs, history.get('val_losses', []),
-                        label='Hybrid Val', linewidth=2, linestyle='--', color='orange', alpha=0.7)
+            train_loss = history.get('train_losses', [])
+            val_loss = history.get('val_losses', [])
+            if len(train_loss) > 0:
+                epochs = range(1, len(train_loss) + 1)
+                ax3.plot(epochs, train_loss, label='Hybrid Train', linewidth=2, color='orange')
+                if len(val_loss) > 0:
+                    ax3.plot(epochs, val_loss, label='Hybrid Val', linewidth=2, linestyle='--', color='orange', alpha=0.7)
+                has_data = True
         
         ax3.set_xlabel('Epoch', fontsize=11)
         ax3.set_ylabel('Loss', fontsize=11)
         ax3.set_title('Loss Curves', fontsize=12, fontweight='bold')
-        ax3.legend()
+        if has_data:
+            ax3.legend()
         ax3.grid(True, alpha=0.3)
         
         # Model parameters comparison
@@ -310,7 +326,9 @@ class Module3Visualizer:
         
         for idx, (title, cm) in enumerate(cms):
             ax = axes[idx // 2, idx % 2]
-            sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', ax=ax,
+            # Convert to int if needed, handle float arrays
+            cm_int = cm.astype(int) if cm.dtype != np.int64 else cm
+            sns.heatmap(cm_int, annot=True, fmt='d', cmap='Blues', ax=ax,
                        xticklabels=class_names, yticklabels=class_names)
             ax.set_title(title, fontsize=12, fontweight='bold')
             ax.set_xlabel('Predicted', fontsize=11)

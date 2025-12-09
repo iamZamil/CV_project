@@ -444,7 +444,8 @@ class Module1Visualizer:
         metrics: Dict
     ):
         """Create comprehensive Module 1 report with all visualizations"""
-        module1_dir = self.output_dir / "module1_comprehensive"
+        # Use the output_dir directly, don't create nested directory
+        module1_dir = self.output_dir
         module1_dir.mkdir(parents=True, exist_ok=True)
         
         # Filtering visualizations
